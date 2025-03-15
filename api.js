@@ -104,18 +104,23 @@ const displayDetailsCard=(cardData)=>{
     createModal.innerHTML=`
                     <div class="fixed inset-0 z-10 bg-black bg-opacity-40 flex justify-center items-center ">
                     <div class="py-8 px-4 bg-white rounded-xl max-w-md">
-                        <h3 class="font-bold text-xl">Eager ( <i class="fa-solid fa-microphone-lines"></i> :ইগার)</h3>
+                        <h3 class="font-bold text-xl">${cardData.word != null && cardData.word != undefined?cardData.word:"Not Found"}( <i class="fa-solid fa-microphone-lines"></i> :${cardData.pronunciation != null && cardData.pronunciation != undefined?cardData.pronunciation:"Not Found"})</h3>
                         <h3 class="font-bold text-lg my-3">Meaning</h3>
-                        <p class="my-3 font-semibold">আগ্রহী</p>
-                        <p class="my-3">The kids were eager to open their gifts.</p>
+                        <p class="my-3 font-semibold">${cardData.meaning != null && cardData.meaning != undefined?cardData.meaning:"Not Found"}</p>
+                        <p class="my-3">${cardData.sentence != null && cardData.sentence != undefined?cardData.sentence:"Not Found"}</p>
                         <h3 class="font-bold text-lg my-3">সমার্থক শব্দ গুলো</h3>
-                        <button class="bg-[#D7E4EF] border border-bordercolor px-4 py-2 rounded-lg">Enthusiastic</button>
-                        <button class="bg-[#D7E4EF] border border-bordercolor px-4 py-2 rounded-lg">Enthusiastic</button>
-                        <button class="bg-[#D7E4EF] border border-bordercolor px-4 py-2 rounded-lg">Enthusiastic</button>
+                        <button class="bg-[#D7E4EF] border border-bordercolor px-4 py-2 rounded-lg">${cardData.synonyms[0] != null && cardData.synonyms[0] != undefined?cardData.synonyms[0]:"Not Found"}</button>
+                        <button class="bg-[#D7E4EF] border border-bordercolor px-4 py-2 rounded-lg">${cardData.synonyms[1] != null && cardData.synonyms[1] != undefined?cardData.synonyms[1]:"Not Found"}</button>
+                        <button class="bg-[#D7E4EF] border border-bordercolor px-4 py-2 rounded-lg">${cardData.synonyms[3] != null && cardData.synonyms[3] != undefined?cardData.synonyms[3]:"Not Found"}</button>
             
                         <div class=""><button class="bg-blue-600 font-bold text-white my-5 rounded-lg px-4 py-2" id="close-btn">Complete Learning</button></div>
                     </div>
                 </div>
     `
+                    modalSection.append(createModal)
+                    const closeButton=document.getElementById("close-btn")
+                    closeButton.addEventListener("click",event=>{
+                        modalSection.innerHTML=""
+                    })
 }
 
