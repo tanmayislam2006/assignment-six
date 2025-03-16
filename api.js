@@ -65,22 +65,22 @@ const displayWordsByLevel = (allwordsByLevel) => {
         notFound.innerHTML = `
                             <div class="my-3"><img src="./assets/alert-error.png" alt=""></div>
                     <div class="">
-                        <p class="text-gray-600 my-2 text-center">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+                            <p class="text-gray-600 my-2 text-center">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
                         <p class="text-xl font-bold my-3 text-center">নেক্সট Lesson এ যান।</p>
                     </div>
         `;
-        displayLesson.append(notFound);
+        displayLesson.append(notFound)
     }
     allwordsByLevel.forEach(levelWord => {
         const creatWordCard = document.createElement("div")
         creatWordCard.innerHTML = `
-                         <div id=${levelWord.id} class="bg-white rounded-lg py-10 m-3 ">
-                    <h3 class="my-3 font-extrabold text-center text-xl">${levelWord.word != null && levelWord.word != undefined ? levelWord.word : "Not Found"}</h3>
+                         <div id=${levelWord.id} class="bg-white rounded-lg py-10 m-3 px-5 ">
+                    <h3 class="my-3 font-extrabold text-center text-xl">${levelWord.word != null && levelWord.word != undefined ? levelWord.word : "শব্দ নেই"}</h3>
                     <p class="text-gray-600 my-3 text-center">Meaning /Pronounciation</p>
-                    <p class="text-gray-600 my-3 text-center text-xl font-bold ">${levelWord.meaning != null && levelWord.meaning != undefined ? levelWord.meaning : "পাওয়া যায়নি"} /${levelWord.pronunciation != null && levelWord.pronunciation != undefined ? levelWord.pronunciation : "পাওয়া যায়নি"}</p>
+                    <p class="text-gray-600 my-3 text-center text-xl font-bold ">${levelWord.meaning != null && levelWord.meaning != undefined ? levelWord.meaning : "অর্থ নেই"} /${levelWord.pronunciation != null && levelWord.pronunciation != undefined ? levelWord.pronunciation : "উচ্চারণ নেই"}</p>
                     <div class="mx-3 flex justify-between my-3">
-                        <button onclick="detailsCard(${levelWord.id})" class="bg-[#1A91FF10] p-2 rounded-lg"><i class="fa-solid text-2xl fa-circle-info"></i></button>
-                        <button class="bg-[#1A91FF10] p-2 rounded-lg"><i class="fa-solid text-2xl fa-volume-high"></i></button>
+                        <button onclick="detailsCard('${levelWord.id}')" class="bg-[#1A91FF10] p-2 rounded-lg"><i class="fa-solid text-2xl fa-circle-info"></i></button>
+                        <button onclick="sound('${levelWord.word}')" class="bg-[#1A91FF10] p-2 rounded-lg"><i class="fa-solid text-2xl fa-volume-high"></i></button>
                     </div>
                  </div>
         
@@ -101,7 +101,7 @@ const displayDetailsCard = (cardData) => {
                     <div class="py-8 px-4 bg-white rounded-xl max-w-md">
                         <h3 class="font-bold text-xl">${cardData.word != null && cardData.word != undefined ? cardData.word : "Not Found"}( <i class="fa-solid fa-microphone-lines"></i> :${cardData.pronunciation != null && cardData.pronunciation != undefined ? cardData.pronunciation : "Not Found"})</h3>
                         <h3 class="font-bold text-lg my-3">Meaning</h3>
-                        <p class="my-3 font-semibold">${cardData.meaning != null && cardData.meaning != undefined ? cardData.meaning : "Not Found"}</p>
+                        <p class="my-3 font-semibold">${cardData.meaning != null && cardData.meaning != undefined ? cardData.meaning : "অর্থ নেই"}</p>
                         <p class="my-3">${cardData.sentence != null && cardData.sentence != undefined ? cardData.sentence : "Not Found"}</p>
                         <h3 class="font-bold text-lg my-3">সমার্থক শব্দ গুলো</h3>
                         <button class="bg-[#D7E4EF] border border-bordercolor px-4 py-2 rounded-lg">${cardData.synonyms[0] != null && cardData.synonyms[0] != undefined ? cardData.synonyms[0] : "Not Found"}</button>
@@ -118,4 +118,10 @@ const displayDetailsCard = (cardData) => {
         modalSection.innerHTML = ""
     })
 }
-
+function sound(word) {
+    console.log("work click");
+    console.log(word);
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = 'en-EN'; // Japanese
+    window.speechSynthesis.speak(utterance);
+  }

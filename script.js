@@ -5,7 +5,7 @@ const learnBtn = document.getElementById("learn-btn");
 const learnSecton = document.getElementById("learn-section");
 const faqBtn = document.getElementById("faq-btn");
 const faqSection = document.getElementById("faq-section");
-const logOut=document.getElementById("logout-btn")
+const logOut = document.getElementById("logout-btn")
 const username = document.getElementById("username");
 const password = document.getElementById("password");
 learnBtn.addEventListener("click", (e) => {
@@ -26,7 +26,7 @@ logInForm.addEventListener("submit", (event) => {
             [headerSection, faqSection, learnSecton].forEach(removeHide => removeHide.classList.remove("hidden"));
             heroSection.classList.add("hidden");
         }
-        else{
+        else {
             Swal.fire({
                 icon: "error",
                 title: "Login Failed",
@@ -41,11 +41,11 @@ logInForm.addEventListener("submit", (event) => {
         });
     }
 })
-logOut.addEventListener("click",(event)=>{
+logOut.addEventListener("click", (event) => {
     Swal.fire({
         icon: "success",
         title: "Logout SuccessFully",
     });
     [headerSection, faqSection, learnSecton].forEach(removeHide => removeHide.classList.add("hidden"));
-    heroSection.classList.remove("hidden");  
+    heroSection.classList.remove("hidden");
 })
