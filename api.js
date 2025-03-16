@@ -4,16 +4,10 @@ const loading = document.getElementById("loading");
 const modalSection = document.getElementById("modal")
 
 const displayLoad = () => {
-    // alert("display is for showd")
-    console.log("display is calling for showing")
     loading.classList.remove("hidden");
-    loading.classList.add("block")
 }
 const hideLoad = () => {
-    // alert("display is for hide")
-    console.log("display is calling for hiding")
     loading.classList.add("hidden");
-    loading.classList.remove("block");
 }
 const getButton = () => {
     fetch("https://openapi.programming-hero.com/api/levels/all")
