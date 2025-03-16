@@ -50,7 +50,7 @@
 </head>
 
 <body class="font-primary max-w-7xl mx-auto">
-    <header id="header-section" class="hidden sticky top-0 z-50 bg-gray-100 shadow-sm rounded-md">
+    <header id="header-section" class="hidden sticky top-0 z-10 bg-gray-100 shadow-sm rounded-md">
         <nav class="w-11/12 mx-auto py-3 my-3 flex justify-between">
             <!-- text and log -->
             <div class="font-bold text-lg flex ">
@@ -92,7 +92,7 @@
     <main class="w-11/12 mx-auto my-3">
         <!-- hero section  -->
         <section id="hero-section" class="my-2">
-            <div class="flex justify-between">
+            <div class="md:flex md:justify-between">
                 <!-- text content -->
                 <div class="flex flex-col justify-center">
                     <h1 class="font-bold text-2xl my-2"><span class="text-primary">English</span> is Easy!</h1>
@@ -110,7 +110,7 @@
                             Started</button>
                     </form>
                 </div>
-                <div class="w-1/2">
+                <div class="w-1/2 hidden md:block">
                     <img class="w-full" src="./assets/hero-student.png" alt="">
                 </div>
             </div>
@@ -119,14 +119,15 @@
         <section id="learn-section" class=" hidden my-20">
             <h3 class="font-bold text-2xl text-center "><span class="text-primary">Let's </span>Learn Vocabularies</h3>
             <!-- lesson category -->
-            <div id="lesson-category" class="flex justify-center gap-3 my-10 ">
+            <div id="lesson-category" class="lg:flex justify-center gap-3 my-10 grid grid-cols-2 md:grid-cols-3">
 
             </div>
+            <div id="loading" class="hidden col-span-2 md:col-span-3 flex justify-center">
+                <img src="./assets/icons8-loading.gif" alt="" class="">
+                <img src="./assets/icons8-loading.gif" alt="" class="">
+            </div>
             <!-- display lesson -->
-            <div id="display-lesson" class="grid grid-cols-3 gap-3   bg-gray-100">
-                <div id="loading" class=" hidden col-span-3 flex justify-center">
-                    <img src="./assets/loading.gif" alt="" class="bg-transparent">
-                </div>
+            <div id="display-lesson" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3   bg-gray-100">
                 <!-- card  -->
                 <div class="mx-2 col-span-3 flex flex-col items-center gap-3 rounded-lg  my-4 py-10">
                     <div class="">
@@ -151,35 +152,35 @@
             <div class="">
                 <div class="collapse collapse-plus bg-base-200 my-3">
                     <input type="radio" name="my-accordion-3" checked="checked" />
-                    <div class="collapse-title text-xl font-medium">Click to open this one and close others</div>
+                    <div class="collapse-title text-xl font-medium">What is the difference between `var`, `let`, and `const`?</div>
                     <div class="collapse-content">
                         <p>hello</p>
                     </div>
                 </div>
                 <div class="collapse collapse-plus bg-base-200 my-3">
                     <input type="radio" name="my-accordion-3" />
-                    <div class="collapse-title text-xl font-medium">Click to open this one and close others</div>
+                    <div class="collapse-title text-xl font-medium">What is the difference between `map()`, `forEach()`, and `filter()`?</div>
                     <div class="collapse-content">
                         <p>hello</p>
                     </div>
                 </div>
                 <div class="collapse collapse-plus bg-base-200 my-3">
                     <input type="radio" name="my-accordion-3" />
-                    <div class="collapse-title text-xl font-medium">Click to open this one and close others</div>
+                    <div class="collapse-title text-xl font-medium">Explain arrow functions and how they are different from regular functions?</div>
                     <div class="collapse-content">
                         <p>hello</p>
                     </div>
                 </div>
                 <div class="collapse collapse-plus bg-base-200 my-3">
                     <input type="radio" name="my-accordion-3" />
-                    <div class="collapse-title text-xl font-medium">Click to open this one and close others</div>
+                    <div class="collapse-title text-xl font-medium">How JavaScript Promises work?</div>
                     <div class="collapse-content">
                         <p>hello</p>
                     </div>
                 </div>
                 <div class="collapse collapse-plus bg-base-200 my-3">
                     <input type="radio" name="my-accordion-3" />
-                    <div class="collapse-title text-xl font-medium">Click to open this one and close others</div>
+                    <div class="collapse-title text-xl font-medium">How closures work in JavaScript?</div>
                     <div class="collapse-content">
                         <p>hello</p>
                     </div>
