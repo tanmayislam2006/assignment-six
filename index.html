@@ -20,8 +20,8 @@
     <script src="https://kit.fontawesome.com/0a66543886.js" crossorigin="anonymous"></script>
     <!-- sweet alert  -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <!-- lottle  -->
-    <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+    <!-- bangla font  -->
+    <link href="https://fonts.maateen.me/bensen-handwriting/font.css" rel="stylesheet">
     <!-- tailwind script -->
     <script>
         tailwind.config = {
@@ -38,6 +38,7 @@
                     },
                     fontFamily: {
                         primary: ["Poppins", " sans-serif"],
+                        bangla:['BenSen Handwriting', "cursive"]
                     },
                     backgroundImage: {
                         'bg': "url('')",
@@ -96,13 +97,13 @@
                 <!-- text content -->
                 <div class="flex flex-col justify-center">
                     <h1 class="font-bold text-2xl my-2"><span class="text-primary">English</span> is Easy!</h1>
-                    <p class="text-lg max-w-md my-2">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
+                    <p class=" font-bangla text-lg max-w-md my-2">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা
                         আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ |</p>
                     <form id="login-form" class="my-4" action="">
-                        <input id="username" value="abcd" type="text" placeholder="Enter your name"
+                        <input id="username" type="text" placeholder="Enter your name"
                             class="py-2 rounded-md bg-gray-100 px-4 focus:outline-none focus:border focus:border-primary"
                             required><br>
-                        <input id="password" value="123456" type="password"
+                        <input id="password" placeholder="Your password (123456)" type="password"
                             class=" my-3 py-2 rounded-md bg-gray-100 px-4 focus:outline-none focus:border focus:border-primary"
                             required>
                         <br>
@@ -131,8 +132,8 @@
                 <!-- card  -->
                 <div class="mx-2 col-span-3 flex flex-col items-center gap-3 rounded-lg  my-4 py-10">
                     <div class="">
-                        <p class="text-gray-600 my-2 text-center">আপনি এখনো কোন Lesson Select করেন নি।</p>
-                        <p class="text-xl font-bold my-3 text-center">একটি Lesson Select করুন।।</p>
+                        <p class="font-bangla text-xl text-gray-600 my-2 text-center">আপনি এখনো কোন Lesson Select করেন নি।</p>
+                        <p class="font-bangla text-xl font-bold my-3 text-center">একটি Lesson Select করুন।।</p>
                     </div>
                 </div>
 
@@ -163,7 +164,7 @@
                     <div class="collapse-title text-xl font-medium">What is the difference between `map()`, `forEach()`,
                         and `filter()`?</div>
                     <div class="collapse-content">
-                        <p>hello</p>
+                        <p class="text-lg"><b>map()</b> function edit an array and return a new array. <b>filter()</b>give a specific  element or data and return a new array. <b>forEach()</b> this is a loop in morden js(ES6). <b>forEach()</b>loop through an array and perform an action on each element, but you don't need to create a new array.</p>
                     </div>
                 </div>
                 <div class="collapse collapse-plus bg-base-200 my-3">
@@ -201,7 +202,7 @@
                     <div class="flex items-center">Englis</div>
                     <div class="flex items-center"><img src="./assets/logo.png" alt="">জানালা</div>
                 </div>
-                <h3 class="text-xl font-bold my-3">ইংরেজি শিখুন সহজে।</h3>
+                <h3 class="text-xl font-bangla font-bold my-3">ইংরেজি শিখুন সহজে।</h3>
                 <p class="my-2">Providing ED-Tech Applications since 2025</p>
             </div>
             <!-- soical link -->
