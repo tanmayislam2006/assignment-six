@@ -1,22 +1,26 @@
+// all element for api data
 const leasonCategory = document.getElementById("lesson-category");
 const displayLesson = document.getElementById("display-lesson");
 const loading = document.getElementById("loading");
 const modalSection = document.getElementById("modal")
-
+// loading in display 
 const displayLoad = () => {
     loading.classList.remove("hidden");
 }
+// hide loading
 const hideLoad = () => {
     loading.classList.add("hidden");
 }
+// get data for lesson button 
 const getButton = () => {
     fetch("https://openapi.programming-hero.com/api/levels/all")
         .then(res => res.json())
         .then(data => displayButton(data.data))
         .catch(err => console.log(err, "from getButton function"));
 }
+// call getbutin function 
 getButton();
-
+// display button on page daynamicaly
 const displayButton = (allButtons) => {
     leasonCategory.innerHTML = ""
     allButtons.forEach(button => {
@@ -29,6 +33,7 @@ const displayButton = (allButtons) => {
         `;
         leasonCategory.append(createDiv);
     });
+    // use like active class in button
     const collectButton = document.querySelectorAll(".level-btn");
     for (const btn of collectButton) {
         btn.addEventListener("click", (event) => {
@@ -43,7 +48,7 @@ const displayButton = (allButtons) => {
         });
     }
 }
-
+// load data for leasson wiith level and this function call onclick in line 29
 const getAllWordsWithLevel = (levelNo) => {
     fetch(`https://openapi.programming-hero.com/api/level/${levelNo}`)
         .then(res => res.json())
@@ -56,9 +61,10 @@ const getAllWordsWithLevel = (levelNo) => {
             hideLoad()
         });
 }
-
+// display all words by level
 const displayWordsByLevel = (allwordsByLevel) => {
     displayLesson.innerHTML = "";
+    // if no data found throw the error message
     if (allwordsByLevel.length == 0) {
         const notFound = document.createElement("div");
         notFound.classList.add("mx-2", "col-span-3", "flex", "flex-col", "items-center", "gap-3", "rounded-lg", "my-4");
@@ -71,6 +77,7 @@ const displayWordsByLevel = (allwordsByLevel) => {
         `;
         displayLesson.append(notFound)
     }
+    // if data found then display the data
     allwordsByLevel.forEach(levelWord => {
         const creatWordCard = document.createElement("div")
         creatWordCard.innerHTML = `
@@ -88,6 +95,7 @@ const displayWordsByLevel = (allwordsByLevel) => {
         displayLesson.append(creatWordCard)
     });
 }
+// get single id data for deatils card and function call onclick in line 89
 const detailsCard = (id) => {
     fetch(`https://openapi.programming-hero.com/api/word/${id}`)
         .then(res => res.json())
@@ -95,6 +103,7 @@ const detailsCard = (id) => {
             displayDetailsCard(data.data)})
         .catch(err => console.log(err, "err from single id data"));
 }
+// display details card in a modal
 const displayDetailsCard = (cardData) => {
     console.log(cardData.synonyms);
     const createModal = document.createElement("div")
@@ -115,14 +124,14 @@ const displayDetailsCard = (cardData) => {
                 </div>
     `
     modalSection.append(createModal)
+    // handle close button to remove modal 
     const closeButton = document.getElementById("close-btn")
     closeButton.addEventListener("click", event => {
         modalSection.innerHTML = ""
     })
 }
+// sound function for pronounciation
 function sound(word) {
-    console.log("work click");
-    console.log(word);
     const utterance = new SpeechSynthesisUtterance(word);
     utterance.lang = 'en-EN'; // Japanese
     window.speechSynthesis.speak(utterance);

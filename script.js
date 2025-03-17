@@ -8,12 +8,15 @@ const faqSection = document.getElementById("faq-section");
 const logOut = document.getElementById("logout-btn")
 const username = document.getElementById("username");
 const password = document.getElementById("password");
+// larn button click event
 learnBtn.addEventListener("click", (e) => {
     learnSecton.scrollIntoView({ behavior: "smooth" })
 })
+// faq btn click event 
 faqBtn.addEventListener("click", (e) => {
     faqSection.scrollIntoView({ behavior: "smooth" })
 })
+// login click event 
 logInForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (typeof username.value === "string" && username.value.trim() !== "") {
@@ -41,6 +44,7 @@ logInForm.addEventListener("submit", (event) => {
         });
     }
 })
+// logout event 
 logOut.addEventListener("click", (event) => {
     Swal.fire({
         icon: "success",
