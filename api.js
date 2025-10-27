@@ -44,6 +44,8 @@ const displayButton = (allButtons) => {
             }
             event.target.classList.add("bg-blue-600", "text-white")
             event.target.classList.remove("text-blue-600");
+            const buttonValue = event.target.innerText;
+            console.log(buttonValue);
            
         });
     }
